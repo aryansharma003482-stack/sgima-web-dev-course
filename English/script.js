@@ -1,0 +1,1 @@
+alert("cooker khrab haiii ")

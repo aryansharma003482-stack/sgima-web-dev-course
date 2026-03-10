@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Facebook Home UI Clone - Multiple Posts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: #18191a;
+            color: #e4e6eb;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            height: 56px;
+            background: #242526;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.6);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .fb-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #0866ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+            font-weight: 900;
+            margin-right: 10px;
+        }
+
+        .nav-search {
+            background: #3a3b3c;
+            border-radius: 20px;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            color: #b0b3b8;
+            font-size: 14px;
+        }
+        .nav-search-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid #b0b3b8;
+            margin-right: 8px;
+        }
+        .nav-search input {
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #e4e6eb;
+            font-size: 13px;
+            width: 160px;
+        }
+
+        .nav-middle {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-tab {
+            width: 80px;
+            height: 40px;
+            border-radius: 6px;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b0b3b8;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .nav-tab.active {
+            border-bottom: 3px solid #0866ff;
+            color: #0866ff;
+        }
+        .nav-tab:hover {
+            background: #3a3b3c;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-icon-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #3a3b3c;
+        }
+        .nav-profile {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #6b7075;
+            object-fit: cover;
+        }
+
+        /* LAYOUT: 3 COLUMNS */
+        .layout {
+            display: grid;
+            grid-template-columns: 1.1fr 2fr 1.2fr;
+            gap: 10px;
+            max-width: 1200px;
+            margin: 12px auto;
+            padding: 0 10px;
+        }
+
+        /* LEFT COLUMN – MENU */
+        .left-column {
+            position: sticky;
+            top: 60px;
+            align-self: flex-start;
+        }
+        .left-card {
+            background: #242526;
+            border-radius: 8px;
+            padding: 10px 8px;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 6px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .menu-item:hover {
+            background: #3a3b3c;
+        }
+        .menu-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #3a3b3c;
+            margin-right: 8px;
+        }
+        .menu-text {
+            font-size: 14px;
+        }
+
+        /* MIDDLE COLUMN – FEED */
+        .middle-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .create-post-card, .post-card {
+            background: #242526;
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .create-post-top {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .avatar-small {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #6b7075;
+            margin-right: 8px;
+        }
+        .create-input {
+            flex: 1;
+            border-radius: 20px;
+            background: #3a3b3c;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            font-size: 14px;
+            color: #b0b3b8;
+        }
+
+        .create-post-bottom {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #3a3b3c;
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+        .cp-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #b0b3b8;
+            padding: 4px 6px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .cp-option:hover {
+            background: #3a3b3c;
+        }
+        .cp-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #f02849;
+        }
+        .cp-icon.green { background: #45bd62; }
+        .cp-icon.purple { background: #a335ee; }
+
+        /* Single Post */
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .post-header-left {
+            display: flex;
+            align-items: center;
+        }
+        .post-user-text {
+            display: flex;
+            flex-direction: column;
+            font-size: 13px;
+        }
+        .post-name {
+            font-weight: 600;
+        }
+        .post-time {
+            color: #b0b3b8;
+            font-size: 11px;
+        }
+        .post-menu-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3a3b3c;
+        }
+        .post-content {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        /* Placeholder where you can add your own img later */
+        .post-media-placeholder {
+            width: 100%;
+            min-height: 120px;
+            background: #3a3b3c;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b0b3b8;
+            font-size: 13px;
+            font-style: italic;
+            
+        }
+           
+
+
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #b0b3b8;
+        }
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #3a3b3c;
+            margin-top: 6px;
+            padding-top: 4px;
+        }
+        .action-btn {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #b0b3b8;
+        }
+        .action-btn:hover {
+            background: #3a3b3c;
+        }
+        .action-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #b0b3b8;
+        }
+
+        /* RIGHT COLUMN – CONTACTS */
+        .right-column {
+            position: sticky;
+            top: 60px;
+            align-self: flex-start;
+        }
+        .right-card {
+            background: #242526;
+            border-radius: 8px;
+            padding: 10px 8px;
+        }
+        .right-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .right-title {
+            font-size: 14px;
+            color: #b0b3b8;
+        }
+        .right-icons span {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3a3b3c;
+            margin-left: 8px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 6px 4px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .contact-item:hover {
+            background: #3a3b3c;
+        }
+        .contact-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #6b7075;
+            margin-right: 8px;
+            position: relative;
+        }
+        .contact-avatar::after {
+            content: "";
+            position: absolute;
+            bottom: 1px;
+            right: 1px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #31a24c;
+            border: 2px solid #242526;
+        }
+        .contact-name {
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1000px) {
+            .layout {
+                grid-template-columns: 1fr 2fr;
+            }
+            .right-column {
+                display: none;
+            }
+        }
+        @media (max-width: 768px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            .left-column {
+                display: none;
+            }
+            .nav-middle {
+                display: none;
+            }
+            .nav-search input {
+                width: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <link rel="stylesheet" href="style.css">
+    <!-- TOP NAVBAR -->
+    <div class="navbar">
+        <div class="nav-left">
+            <div class="fb-logo">f</div>
+            <div class="nav-search">
+                <div class="nav-search-icon"></div>
+                <input type="text" placeholder="Search Facebook">
+            </div>
+        </div>
+
+        <div class="nav-middle">
+            <div class="nav-tab active">Home</div>
+            <div class="nav-tab">Friends</div>
+            <div class="nav-tab">Groups</div>
+        </div>
+
+        <div class="nav-right">
+            <div class="nav-icon-circle"></div>
+            <div class="nav-icon-circle"></div>
+            <div class="nav-icon-circle"></div>
+            <!-- You can replace this div with an <img> tag -->
+          </div>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="layout">
+        <!-- LEFT: MENU -->
+        <div class="left-column">
+            <div class="left-card">
+                <div class="menu-item">
+                    <img   class="menu-icon"
+                     src="https://st.perplexity.ai/estatic/0b226c450798410ac541646c86ec31afd840e5beab817a5d84fa821e7db61981ec84c3b4a3f072a7a2e1899c9fb06c6ecf647dcd2336f56d706c27c07707d4357b2daa0af8fa84b33203a16028668c1e36372604dd57fb8633f1ebb9f245fbcc" alt="INSANE FF">
+                     <div class="menu-text">INSANE FF</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-icon"></div>
+                    <div class="menu-text">Friends</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon"></div>
+                    <div class="menu-text">Groups</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon"></div>
+                    <div class="menu-text">Watch</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon"></div>
+                    <div class="menu-text">Memories</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MIDDLE: FEED -->
+        <div class="middle-column">
+            <!-- Create Post -->
+            <div class="create-post-card">
+                <div class="create-post-top">
+                    <div class="avatar-small"></div>
+                    <div class="create-input">What's on your mind, INSANE FF?</div>
+                </div>
+                <div class="create-post-bottom">
+                    <div class="cp-option">
+                        <div class="cp-icon"></div>
+                        Live video
+                    </div>
+                    <div class="cp-option">
+                        <div class="cp-icon green"></div>
+                        Photo/video
+                    </div>
+                    <div class="cp-option">
+                        <div class="cp-icon purple"></div>
+                        Feeling/activity
+                    </div>
+                </div>
+            </div>
+
+            <!-- POST 1 -->
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-header-left">
+                        <img class="avatar-small" src="https://st.perplexity.ai/estatic/0b226c450798410ac541646c86ec31afd840e5beab817a5d84fa821e7db61981ec84c3b4a3f072a7a2e1899c9fb06c6ecf647dcd2336f56d706c27c07707d4357b2daa0af8fa84b33203a16028668c1e36372604dd57fb8633f1ebb9f245fbcc" alt="INSANE FF">
+                        <div class="post-user-text">
+                            <span class="post-name">INSANE FF</span>
+                            <span class="post-time">Just now · Public</span>
+                        </div>
+                    </div>
+                    <div class="post-menu-dot"></div>
+                </div>
+                <div class="post-content">
+                    Built a WhatsApp and Facebook UI clone today using HTML & CSS 😎
+                </div>
+               <img
+        src="https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/fab16b9f-ef76-5c51-9469-0126bb84de25/891ff735-5810-5b35-af3c-fa1eead59a36.jpg"
+        alt="Post image"
+        style="width:100%; border-radius:8px; margin-bottom:8px;"
+    >
+            
+                <div class="post-footer">
+                    <span>👍 240k</span>
+                    <span>4 comments · 1 share</span>
+                </div>
+                <div class="post-actions">
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Like
+                    </div>
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Comment
+                    </div>
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Share
+                    </div>
+                </div>
+            </div>
+
+            <!-- POST 2 -->
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-header-left">
+                        <img class="avatar-small" src="https://static01.nyt.com/images/2015/10/30/multimedia/china-onechild-playgrnd/china-onechild-playgrnd-square640.jpg" alt="School Friend">
+                        <div class="post-user-text">
+                            <span class="post-name">School Friend</span>
+                            <span class="post-time">15 min · Friends</span>
+                        </div>
+                    </div>
+                    <div class="post-menu-dot"></div>
+                </div>
+                <div class="post-content">
+                    Finally completed our science project model! 🔬⚡
+                </div>
+               <img 
+                     src="https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/61403f4c-f788-5493-9b9d-1d83625e54b1/0af98422-8d5d-5204-9f00-361f34eddb23.jpg" alt="none">
+                
+                <div class="post-footer">
+                    <span>👍 102k</span>
+                    <span>3 comments</span>
+                </div>
+                <div class="post-actions">
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Like
+                    </div>
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Comment
+                    </div>
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Share
+                    </div>
+                </div>
+            </div>
+
+            <!-- POST 3 -->
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-header-left">
+                        <img class="avatar-small"  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0FEj00yo4m9NCPKjQ6nvM6q2ITuqpAfgDHw&s" alt="Gaming Buddy">
+                        <div class="post-user-text">
+                            <span class="post-name">Gaming Buddy</span>
+                            <span class="post-time">1 hr · Public</span>
+                        </div>
+                    </div>
+                    <div class="post-menu-dot"></div>
+                </div>
+                <div class="post-content">
+                    Rank pushed in Free Fire today, thanks INSANE FF for the clutch matches! 🔥
+                </div>
+                <img 
+                      src="https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/c9e0eeda-3977-51bd-88b0-c549efbb0c95/c094c2f4-e57e-55ff-8053-ed1249100274.jpg" alt="none">
+                <div class="post-footer">
+                    <span>👍 320k</span>
+                    <span>10 comments · 2 shares</span>
+                </div>
+                <div class="post-actions">
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Like
+                    </div>
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Comment
+                    </div>
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Share
+                    </div>
+                </div>
+            </div>
+
+            <!-- POST 4 -->
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-header-left">
+                        <img class="avatar-small" src="https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/86ffdb62-dff5-5fce-8671-ea2fb2bd4ac0/53307446-a85a-5391-94f5-af29b1e9854a.jpg" alt="10th">
+                        <div class="post-user-text">
+                            <span class="post-name">Class 10 Group</span>
+                            <span class="post-time">2 hrs · Group</span>
+                        </div>
+                    </div>
+                    <div class="post-menu-dot"></div>
+                </div>
+                <div class="post-content">
+                    Reminder: Maths test tomorrow. Full NCERT + sample paper questions. 📚
+                </div>
+               <img 
+                     src="https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/817c9674-7d30-57c6-b41b-295ea8869628/2b45dcd2-ff97-59b4-a1c6-34921e9f4e51.jpg" alt="none">
+                <div class="post-footer">
+                    <span>👍 9k</span>
+                    <span>604 comments</span>
+                </div>
+                <div class="post-actions">
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Like
+                    </div>
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Comment
+                    </div>
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Share
+                    </div>
+                </div>
+            </div>
+
+            <!-- POST 5 -->
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-header-left">
+                        <img class="avatar-small" src="https://st.perplexity.ai/estatic/0b226c450798410ac541646c86ec31afd840e5beab817a5d84fa821e7db61981ec84c3b4a3f072a7a2e1899c9fb06c6ecf647dcd2336f56d706c27c07707d4357b2daa0af8fa84b33203a16028668c1e36372604dd57fb8633f1ebb9f245fbcc">
+                        <div class="post-user-text">
+                            <span class="post-name">INSANE FF</span>
+                            <span class="post-time">Yesterday · Only me</span>
+                        </div>
+                    </div>
+                    <div class="post-menu-dot"></div>
+                </div>
+                <div class="post-content">
+                    Practicing HTML & CSS UIs daily. Target: become pro before Class 11. 🚀
+                </div>
+               <img src="https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/3f4d2a05-8ef5-5607-bc40-acaa22b49815/f68b7e7f-684d-5bbf-95f1-babc114d7743.jpg" alt="none">
+                <div class="post-footer">
+                    <span>👍 30,000</span>
+                    <span>0 comments</span>
+                </div>
+                <div class="post-actions">
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Like
+                    </div>
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Comment
+                    </div>
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Share
+                    </div>
+                </div>
+            </div>
+
+            <!-- POST 6 -->
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-header-left">
+                        <img class="avatar-small" src="https://st.perplexity.ai/estatic/0b226c450798410ac541646c86ec31afd840e5beab817a5d84fa821e7db61981ec84c3b4a3f072a7a2e1899c9fb06c6ed2767bf12317d6038bfc24a0fe79d2aa1a53d23593fc616310f9ab3f3fb2d73d39e92807003ec78ad99e2bf079d9c31f" alt="motivation">
+                        <div class="post-user-text">
+                            <span class="post-name">Motivation Page</span>
+                            <span class="post-time">Yesterday · Public</span>
+                        </div>
+                    </div>
+                    <div class="post-menu-dot"></div>
+                </div>
+                <div class="post-content">
+                    “Code every day, even if it’s just 10 lines. Future you will say thank you.” 💻
+                </div>
+                <img src="https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/a3e54316-4797-56ea-aba2-b991ca3100e3/1b0c6e35-fcbf-5489-9ee8-55c2e8801528.jpg" alt="none">
+                <div class="post-footer">
+                    <span>👍 40m</span>
+                    <span>1200 comments · 30 shares</span>
+                </div>
+                <div class="post-actions">
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Like
+                    </div>
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Comment
+                    </div>
+                    <div class="action-btn">
+                        <div class="action-icon"></div>
+                        Share
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: CONTACTS -->
+        <div class="right-column">
+            <div class="right-card">
+                <div class="right-title-row">
+                    <span class="right-title">Contacts</span>
+                    <div class="right-icons">
+                          <span><img class="right-icon-img" src="https://static01.nyt.com/images/2015/10/30/multimedia/china-onechild-playgrnd/china-onechild-playgrnd-square640.jpg" alt="Call"></span>
+    <span><img class="right-icon-img" src="https://st.perplexity.ai/estatic/0b226c450798410ac541646c86ec31afd840e5beab817a5d84fa821e7db61981ec84c3b4a3f072a7a2e1899c9fb06c6ed2767bf12317d6038bfc24a0fe79d2aa1a53d23593fc616310f9ab3f3fb2d73d39e92807003ec78ad99e2bf079d9c31f" alt="Search"></span>
+    <span><img class="right-icon-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0FEj00yo4m9NCPKjQ6nvM6q2ITuqpAfgDHw&s" alt="Options">
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <img class="contact-avatar" src="https://static01.nyt.com/images/2015/10/30/multimedia/china-onechild-playgrnd/china-onechild-playgrnd-square640.jpg" alt="none">
+                    <div class="contact-name">School Friend</div>
+                </div>
+                <div class="contact-item">
+                    <img class="contact-avatar" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0FEj00yo4m9NCPKjQ6nvM6q2ITuqpAfgDHw&s" alt="hi">    
+                    <div class="contact-name">Gaming Buddy</div>
+                </div>
+                <div class="contact-item">
+                    <img class="contact-avatar" src="https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/1c106c74-13d4-54fc-b912-fa4c0368a027/029e1b6b-7163-5801-92ff-5e018ba6ee04.jpg" src="https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/1c106c74-13d4-54fc-b912-fa4c0368a027/029e1b6b-7163-5801-92ff-5e018ba6ee04.jpg" alt="none">
+                    <div class="contact-name">Project Team</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

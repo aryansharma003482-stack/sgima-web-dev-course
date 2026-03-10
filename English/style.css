@@ -1,0 +1,16 @@
+.right-icons span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #3a3b3c;
+    margin-left: 8px;
+}
+
+.right-icon-img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
